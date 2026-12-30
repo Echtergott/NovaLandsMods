@@ -128,11 +128,13 @@
         "runtime": {
           "lib/net6.0/Archipelago.MultiClient.Net.dll": {
             "assemblyVersion": "6.7.1.0",
-            "fileVersion": "6.7.1.0"
+            "fileVersion": "6.7.1.0",
+            "localPath": "Archipelago.MultiClient.Net.dll"
           },
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.1.0"
+            "fileVersion": "11.0.1.0",
+            "localPath": "Newtonsoft.Json.dll"
           }
         }
       },
@@ -140,7 +142,8 @@
         "runtime": {
           "lib/net6.0/0Harmony.dll": {
             "assemblyVersion": "2.4.2.0",
-            "fileVersion": "2.4.2.0"
+            "fileVersion": "2.4.2.0",
+            "localPath": "0Harmony.dll"
           }
         }
       },

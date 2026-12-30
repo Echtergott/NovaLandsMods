@@ -14,9 +14,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
-using static Il2CppSystem.Xml.XmlWellFormedWriter.AttributeValueCache;
 
 [assembly: MelonInfo(typeof(NovaLandsArchipelago.Core), "NovaLandsArchipelago", "0.2.3", "Gott", null)]
 [assembly: MelonGame("BEHEMUTT", "Nova Lands")]
@@ -27,6 +27,7 @@ namespace NovaLandsArchipelago
     {
         public static Core Instance;
         private MelonPreferences_Category ConnectionData;
+        private MelonPreferences_Category Indices;
         private MelonPreferences_Entry<string> Server;
         private MelonPreferences_Entry<string> PlayerName;
         private MelonPreferences_Entry<string> Password;
@@ -121,7 +122,57 @@ namespace NovaLandsArchipelago
             {"Museum: 3 Behemittium Dioramas", 383},
             {"Museum: 4 Behemittium Dioramas", 384},
             {"Museum: 5 Behemittium Dioramas", 385},
-            {"Museum: Behemittium Room", 386}
+            {"Museum: Behemittium Room", 386},
+            {"Level 1", 401},
+            {"Level 2", 402},
+            {"Level 3", 403},
+            {"Level 4", 404},
+            {"Level 5", 405},
+            {"Level 6", 406},
+            {"Level 7", 407},
+            {"Level 8", 408},
+            {"Level 9", 409},
+            {"Level 10", 410},
+            {"Level 11", 411},
+            {"Level 12", 412},
+            {"Level 13", 413},
+            {"Level 14", 414},
+            {"Level 15", 415},
+            {"Level 16", 416},
+            {"Level 17", 417},
+            {"Level 18", 418},
+            {"Level 19", 419},
+            {"Level 20", 420},
+            {"Level 21", 421},
+            {"Level 22", 422},
+            {"Level 23", 423},
+            {"Level 24", 424},
+            {"Level 25", 425},
+            {"Level 26", 426},
+            {"Level 27", 427},
+            {"Level 28", 428},
+            {"Level 29", 429},
+            {"Level 30", 430},
+            {"Level 31", 431},
+            {"Level 32", 432},
+            {"Level 33", 433},
+            {"Level 34", 434},
+            {"Level 35", 435},
+            {"Level 36", 436},
+            {"Level 37", 437},
+            {"Level 38", 438},
+            {"Level 39", 439},
+            {"Level 40", 440},
+            {"Level 41", 441},
+            {"Level 42", 442},
+            {"Level 43", 443},
+            {"Level 44", 444},
+            {"Level 45", 445},
+            {"Level 46", 446},
+            {"Level 47", 447},
+            {"Level 48", 448},
+            {"Level 49", 449},
+            {"Level 50", 450}
         };
         public override void OnInitializeMelon()
         {
@@ -133,15 +184,17 @@ namespace NovaLandsArchipelago
             Server = ConnectionData.CreateEntry("Server", "archipelago.gg:38281");
             PlayerName = ConnectionData.CreateEntry("PlayerName", "Player1");
             Password = ConnectionData.CreateEntry("Password", "");
+            Indices = MelonPreferences.CreateCategory("Indices");
             Patches.Init();
         }
 
         public ArchipelagoSession archipelagoSession;
         public int goal;
-        public float timeleft;
+        public float timeleft = 10f;
         public string currentTrap;
         public int randomskin = 0;
         public int exp = 0;
+        public MelonPreferences_Entry<int> itemindex;
         public List<string> Rewards = new List<string>();
         public int museumGoal;
         private enum FocusField { None, Server, Name, Password }
@@ -151,7 +204,7 @@ namespace NovaLandsArchipelago
             timeleft -= Time.deltaTime;
             if (timeleft <= 0)
             {
-                timeleft = 1000f; // Reset the timer to 10 seconds
+                timeleft = 10f; // Reset the timer to 10 seconds
                 currentTrap="None";
                 Time.timeScale = 1f; // Reset the time scale to normal
                 foreach (var cam in UnityEngine.Camera.allCameras)
@@ -160,6 +213,13 @@ namespace NovaLandsArchipelago
                     {
                         cam.orthographic = true;
                         cam.orthographicSize = 4.125f;
+                    }
+                }
+                if (connected)
+                {
+                    for (var i = 1; i < math.min(math.floor(archipelagoSession.DataStorage["XP"]/5000)+1,51);i++)
+                    {
+                        archipelagoSession.Locations.CompleteLocationChecksAsync(LocationIDs[$"Level {i}"]);
                     }
                 }
             }
@@ -294,7 +354,7 @@ namespace NovaLandsArchipelago
                     session.Items.ItemReceived += (receivedItemsHelper) =>
                     {
                         var itemReceivedName = receivedItemsHelper.PeekItem().ItemName;
-                        if (itemReceivedName.ToString().EndsWith("Trap"))
+                        if (itemReceivedName.ToString().EndsWith("Trap") && itemindex.Value<receivedItemsHelper.Index)
                         {
                             timeleft = 40f;
                             switch (itemReceivedName.ToString())
@@ -339,7 +399,7 @@ namespace NovaLandsArchipelago
                                     break;
                             }
                         }
-                        if (itemReceivedName.ToString().StartsWith("2"))
+                        if (itemReceivedName.ToString().StartsWith("2") && itemindex.Value < receivedItemsHelper.Index)
                         {
                             switch (itemReceivedName.ToString())
                             {
@@ -366,11 +426,16 @@ namespace NovaLandsArchipelago
                                     break;
                             }
                         }
+                        if (itemReceivedName.ToString().StartsWith("Skill"))
+                        {
+                            Patches.skills.Add(itemReceivedName.ToString().Substring(7));
+                        }
                         else
                         {
                             Patches.researches.Add(itemReceivedName.ToString().ToLower());
                         }
                         receivedItemsHelper.DequeueItem();
+                        itemindex.Value = math.max(itemindex.Value, receivedItemsHelper.Index);
                     };
 
                     // Call TryConnectAndLogin with an empty string[] for the fifth parameter and the password as the sixth
@@ -379,11 +444,12 @@ namespace NovaLandsArchipelago
                     {
                         LoggerInstance.Msg("Successfully connected to Archipelago server!");
                         connected = true;
-                        // keep a reference to the session (stored as object so we can reflectively call send methods)
                         archipelagoSession = session;
                         LoginSuccessful Result = (LoginSuccessful)result;
                         goal = int.Parse(Result.SlotData["goal"].ToString());
                         museumGoal = int.Parse(Result.SlotData["museum_diorama_count"].ToString());
+                        itemindex = Indices.CreateEntry(identifier: session.RoomState.Seed + PlayerName.Value, default_value: 0);
+                        archipelagoSession.DataStorage["XP"].Initialize(0);
                     }
                     else
                     {
@@ -734,7 +800,7 @@ namespace NovaLandsArchipelago
             {
                 archipelagoSession.Locations.CompleteLocationChecks(LocationIDs[check]);
             }
-            if (check.Contains("5"))
+            if (check.Contains('5'))
             {
                 CheckLocation(location.Replace("5", "R"));
             }
@@ -751,6 +817,10 @@ namespace NovaLandsArchipelago
                 archipelagoSession.SetGoalAchieved();
                 LoggerInstance.Msg($"Goal achieved!");
             }
+        }
+        public void addXP(int amount)
+        {
+            archipelagoSession.DataStorage["XP"] = archipelagoSession.DataStorage["XP"] + amount;
         }
         public static MethodInfo GetMethod(string MethodName, BindingFlags bindingAttributes = BindingFlags.NonPublic | BindingFlags.Static)
         {
