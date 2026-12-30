@@ -9,10 +9,10 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-[assembly: MelonInfo(typeof(NovaLandsMod.Core), "", "", "Gott", null)]
+[assembly: MelonInfo(typeof(NovaLandsTextReplacement.Core), "NovaLandsTextReplacement", "1.0.0", "Gott", null)]
 [assembly: MelonGame("BEHEMUTT", "Nova Lands")]
 
-namespace NovaLandsMod
+namespace NovaLandsTextReplacement
 {
     public class Core : MelonMod
     {

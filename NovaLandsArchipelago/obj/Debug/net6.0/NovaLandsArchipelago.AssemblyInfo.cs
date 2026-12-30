@@ -11,12 +11,12 @@
 using System;
 using System.Reflection;
 
-[assembly: System.Reflection.AssemblyCompanyAttribute("NovaLandsMod")]
+[assembly: System.Reflection.AssemblyCompanyAttribute("NovaLandsTextReplacement")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+17ceced3ccb48569be531ba5dc460a142258bc1e")]
-[assembly: System.Reflection.AssemblyProductAttribute("NovaLandsMod")]
-[assembly: System.Reflection.AssemblyTitleAttribute("NovaLandsMod")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e84de4c3ff30c84361b5034adfcde561a02a3e4b")]
+[assembly: System.Reflection.AssemblyProductAttribute("NovaLandsTextReplacement")]
+[assembly: System.Reflection.AssemblyTitleAttribute("NovaLandsTextReplacement")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 [assembly: System.Resources.NeutralResourcesLanguageAttribute("en-US")]
 

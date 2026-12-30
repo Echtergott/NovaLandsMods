@@ -458,9 +458,6 @@ C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsArchipelago\Nova
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsArchipelago\NovaLandsArchipelago\bin\Debug\net6.0\UnityEngine.UnityWebRequestTextureModule.dll
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsArchipelago\NovaLandsArchipelago\bin\Debug\net6.0\UnityEngine.VehiclesModule.dll
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsArchipelago\NovaLandsArchipelago\bin\Debug\net6.0\UnityEngine.WindModule.dll
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsMod.deps.json
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsMod.dll
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsMod.pdb
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\Assembly-CSharp-firstpass.dll
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\Assembly-CSharp.dll
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\Il2Cppcom.playeveryware.eos.core.dll
@@ -600,7 +597,11 @@ C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsAr
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsArchipelago.csproj.CoreCompileInputs.cache
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsArchipelago.sourcelink.json
 C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLand.5AC5B18D.Up2Date
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsMod.dll
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\refint\NovaLandsMod.dll
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsMod.pdb
-C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\ref\NovaLandsMod.dll
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\0Harmony.dll
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsTextReplacement.deps.json
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsTextReplacement.dll
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\bin\Debug\net6.0\NovaLandsTextReplacement.pdb
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsTextReplacement.dll
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\refint\NovaLandsTextReplacement.dll
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\NovaLandsTextReplacement.pdb
+C:\Users\theo\Documents\GitHub\novalandsapworld\Client\NovaLandsMods\NovaLandsArchipelago\obj\Debug\net6.0\ref\NovaLandsTextReplacement.dll

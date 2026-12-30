@@ -8,7 +8,7 @@
       "version": "1.0.0",
       "restore": {
         "projectUniqueName": "C:\\Users\\theo\\Documents\\GitHub\\novalandsapworld\\Client\\NovaLandsMods\\NovaLandsArchipelago\\NovaLandsArchipelago.csproj",
-        "projectName": "NovaLandsMod",
+        "projectName": "NovaLandsTextReplacement",
         "projectPath": "C:\\Users\\theo\\Documents\\GitHub\\novalandsapworld\\Client\\NovaLandsMods\\NovaLandsArchipelago\\NovaLandsArchipelago.csproj",
         "packagesPath": "C:\\Users\\theo\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\theo\\Documents\\GitHub\\novalandsapworld\\Client\\NovaLandsMods\\NovaLandsArchipelago\\obj\\",
@@ -39,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net6.0": {
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
         }
       }
     }
